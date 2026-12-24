@@ -28,7 +28,7 @@ def test_full_lifecycle_for_each_payment_method(client, booking_payload, method)
     b = create(client, booking_payload())
     bid = b["id"]
     assert b["state"] == "PENDING" and b["payment"]["status"] == "UNPAID"
-    assert b["pricing"]["total"] == round((3 * 120 + 3 * 12) * 1.10, 2)
+    assert b["pricing"]["total"] == round((3 * 12000 + 3 * 1200) * 1.10, 2)
 
     r = client.post(f"{API}/bookings/{bid}/payments", json=PAYMENTS[method]).json()
     assert r["booking"]["state"] == "CONFIRMED"
@@ -112,7 +112,7 @@ def test_builder_validation_and_director_package(client, booking_payload):
     assert client.post(f"{API}/bookings", json=p).status_code == 422
     b = create(client, booking_payload(package="honeymoon", add_ons=["breakfast"]))   # breakfast de-duplicated
     assert b["add_ons"] == ["breakfast", "spa", "late_checkout"]
-    assert b["pricing"]["total"] == round((360 + 36 + 60 + 20) * 1.10, 2)
+    assert b["pricing"]["total"] == round((36000 + 3600 + 6000 + 2000) * 1.10, 2)
 
 
 def test_availability_and_allocation(client, booking_payload):
@@ -184,9 +184,9 @@ def test_weekend_pricing_is_exposed_by_api(client, booking_payload):
     ))
 
     assert b["pricing"]["rule"] == "weekend"
-    assert b["pricing"]["surcharge"] == 36.0
-    assert b["pricing"]["tax"] == 27.6
-    assert b["pricing"]["total"] == 303.6
+    assert b["pricing"]["surcharge"] == 3600.0
+    assert b["pricing"]["tax"] == 2760.0
+    assert b["pricing"]["total"] == 30360.0
 
 
 def test_modify_pending_booking_rebuilds_validated_draft(client, booking_payload):
@@ -303,18 +303,18 @@ def test_room_crud_and_safe_delete(client, booking_payload):
     created = client.post(f"{API}/rooms", json={
         "number": "401",
         "room_type": "suite",
-        "price_per_night": 300,
+        "price_per_night": 30000,
         "amenities": ["Wi-Fi", "Ocean view"],
     })
     assert created.status_code == 201, created.text
     room_id = created.json()["id"]
 
     updated = client.patch(f"{API}/rooms/{room_id}", json={
-        "price_per_night": 325,
+        "price_per_night": 32500,
         "amenities": ["Wi-Fi", "Balcony"],
     })
     assert updated.status_code == 200
-    assert updated.json()["price_per_night"] == 325
+    assert updated.json()["price_per_night"] == 32500
     assert updated.json()["amenities"] == ["Wi-Fi", "Balcony"]
 
     assert client.delete(f"{API}/rooms/{room_id}").status_code == 204
@@ -323,7 +323,7 @@ def test_room_crud_and_safe_delete(client, booking_payload):
     in_use = client.post(f"{API}/rooms", json={
         "number": "402",
         "room_type": "suite",
-        "price_per_night": 300,
+        "price_per_night": 30000,
         "amenities": [],
     }).json()
     booking = create(client, booking_payload(room_type="suite"))
@@ -376,9 +376,9 @@ def test_pricing_rules_can_be_configured(client, booking_payload):
         add_ons=[],
     ))
     assert booking["pricing"]["rule"] == "weekend"
-    assert booking["pricing"]["surcharge"] == 48.0
-    assert booking["pricing"]["tax"] == 34.56
-    assert booking["pricing"]["total"] == 322.56
+    assert booking["pricing"]["surcharge"] == 4800.0
+    assert booking["pricing"]["tax"] == 3456.0
+    assert booking["pricing"]["total"] == 32256.0
 
 
 def test_guest_request_queue_and_status_update(client, booking_payload):

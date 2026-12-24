@@ -64,10 +64,10 @@ class CashOnDeliveryStrategy(PaymentStrategy):
 
     def pay(self, amount, details):
         return PaymentResult(True, PENDING_COLLECTION, f"COD-{uuid.uuid4().hex[:10]}",
-                             f"{amount:.2f} will be collected in cash at check-in")
+                             f"Rs {amount:.2f} will be collected in cash at check-in")
 
     def settle(self, amount, reference):
-        return PaymentResult(True, PAID, reference, f"{amount:.2f} collected in cash at the front desk")
+        return PaymentResult(True, PAID, reference, f"Rs {amount:.2f} collected in cash at the front desk")
 
     def refund(self, reference, amount):
         return PaymentResult(True, "VOID", reference, "No cash was collected; nothing to refund")
@@ -92,10 +92,10 @@ class CardStrategy(PaymentStrategy):
         if number.endswith("0002"):
             return PaymentResult(False, "FAILED", None, "Card declined by issuer")
         return PaymentResult(True, PAID, f"CARD-{uuid.uuid4().hex[:10]}",
-                             f"Charged {amount:.2f} to card ending {number[-4:]}")
+                             f"Charged Rs {amount:.2f} to card ending {number[-4:]}")
 
     def refund(self, reference, amount):
-        return PaymentResult(True, "REFUNDED", reference, f"Refunded {amount:.2f} to original card")
+        return PaymentResult(True, "REFUNDED", reference, f"Refunded Rs {amount:.2f} to original card")
 
     @staticmethod
     def _luhn_ok(number: str) -> bool:
@@ -136,10 +136,10 @@ class OnlinePaymentStrategy(PaymentStrategy):
             return PaymentResult(False, "FAILED", None, "Online payment rejected by provider")
         provider = d["provider"].lower()
         return PaymentResult(True, PAID, f"ONL-{provider[:3].upper()}-{uuid.uuid4().hex[:8]}",
-                             f"Paid {amount:.2f} via {provider}")
+                             f"Paid Rs {amount:.2f} via {provider}")
 
     def refund(self, reference, amount):
-        return PaymentResult(True, "REFUNDED", reference, f"Refunded {amount:.2f} via online provider")
+        return PaymentResult(True, "REFUNDED", reference, f"Refunded Rs {amount:.2f} via online provider")
 
 
 class PaymentStrategyFactory:

@@ -114,7 +114,7 @@ function escapeHtml(value) {
 }
 
 function money(value) {
-  return "$" + Number(value || 0).toFixed(2);
+  return "Rs " + Number(value || 0).toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function isoDate(offsetDays = 0) {

@@ -68,7 +68,7 @@ class _PersistingNotifier(BookingObserver):
     channel = "base"
     TEMPLATES = {
         E.BOOKING_CONFIRMED: "Hi {guest_name}, booking #{booking_id} (room {room_number}) is confirmed.",
-        E.PAYMENT_RECEIVED: "Payment of {amount} received for booking #{booking_id} (ref {reference}).",
+        E.PAYMENT_RECEIVED: "Payment of Rs {amount} received for booking #{booking_id} (ref {reference}).",
         E.ROOM_READY: "Good news {guest_name}: room {room_number} is ready for check-in.",
         E.CHECKED_IN: "Welcome, {guest_name}! You are checked in to room {room_number}.",
         E.CHECKED_OUT: "Thanks for staying with us, {guest_name}. Checkout for booking #{booking_id} complete.",
