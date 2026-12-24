@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Front desk · Smart Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/staff.css">
+  <link rel="stylesheet" href="/css/portal.css">
 </head>
 <body>
   <header class="topbar">
@@ -35,13 +38,15 @@
             <label class="field">Email<input id="d-g-email" type="email" required placeholder="ayesha@example.com"></label>
             <label class="field">Phone<input id="d-g-phone" required minlength="7" placeholder="+923001234567"></label>
           </div>
-          <div class="field-row">
+          <div class="field-row booking-dates">
             <label class="field">Room type<select id="d-room-type"></select></label>
             <label class="field">Check-in<input id="d-check-in" type="date" required></label>
             <label class="field">Check-out<input id="d-check-out" type="date" required></label>
-            <label class="field">Adults<select id="d-adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
           </div>
-          <label class="field">Package (Builder Director)<select id="d-package"></select></label>
+          <div class="field-row booking-options">
+            <label class="field">Adults<select id="d-adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+            <label class="field">Package (Builder Director)<select id="d-package"></select></label>
+          </div>
           <div class="field">
             <span>Add-on services</span>
             <div class="checkbox-grid" id="d-add-ons"></div>
