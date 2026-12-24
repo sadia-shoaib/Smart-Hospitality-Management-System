@@ -50,3 +50,11 @@ class ForbiddenError(HotelError):
     status_code = 403
 
 
+class ConflictError(HotelError):
+    status_code = 409
+
+
+class AuthenticationError(HotelError):
+    status_code = 401
+
+

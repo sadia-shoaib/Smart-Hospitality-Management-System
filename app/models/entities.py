@@ -28,6 +28,14 @@ class Staff:
 
 
 @dataclass
+class GuestAccount:
+    name: str
+    email: str
+    phone: str
+    id: Optional[int] = None
+
+
+@dataclass
 class Room:
     id: int
     number: str

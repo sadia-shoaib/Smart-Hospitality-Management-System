@@ -3,63 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guest registration · Smart Hospitality</title>
+  <title>Create guest account · Smart Hospitality</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/guest.css">
+  <link rel="stylesheet" href="/css/auth.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="/"><span class="brand-mark">H</span>Smart Hospitality</a>
     <nav class="nav">
       <a href="/">Home</a>
-      <a href="/guest.html">Guest</a>
-      <a href="/login.html">Login</a>
-      <a href="/register.html" class="active">Register</a>
+      <a href="/guest-login.html">Guest sign in</a>
+      <a href="/register.html" class="active">Create account</a>
+      <a href="/login.html">All portals</a>
     </nav>
   </header>
 
-  <main class="container">
-    <div class="page-head">
-      <h1>Guest registration</h1>
-      <p>Save your details on this device so the guest booking form is pre-filled.</p>
-    </div>
-
-    <section class="card" style="max-width: 520px;">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <a class="back-link" href="/">← Back to landing page</a>
+      <span class="auth-badge">Guest signup</span>
+      <h1>Create your guest account</h1>
+      <p class="auth-lede">Save your details once, then sign in to book rooms, pay in PKR and follow your stay notifications.</p>
       <form id="register-form" class="stack">
         <label class="field">Full name
-          <input id="name" required minlength="2" placeholder="Ayesha Khan">
+          <input id="name" required minlength="2" autocomplete="name" placeholder="Ayesha Khan">
         </label>
         <label class="field">Email
-          <input id="email" type="email" required placeholder="ayesha@example.com">
+          <input id="email" type="email" required autocomplete="email" placeholder="ayesha@example.com">
         </label>
         <label class="field">Phone
-          <input id="phone" required minlength="7" placeholder="+923001234567">
+          <input id="phone" required minlength="7" autocomplete="tel" placeholder="+923001234567">
         </label>
-        <button class="btn btn-primary" type="submit">Save profile and continue</button>
-        <p class="muted small">This demo has no authentication backend; the profile is stored in your browser only.</p>
+        <label class="field">Password
+          <input id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+        </label>
+        <label class="field">Confirm password
+          <input id="confirm-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Re-enter your password">
+        </label>
+        <button class="btn btn-primary btn-lg" type="submit">Create account</button>
+        <p class="auth-switch">Already have an account? <a href="/guest-login.html">Sign in</a></p>
       </form>
     </section>
+
+    <aside class="auth-aside">
+      <span class="aside-kicker">Guest account</span>
+      <h2>Why create an account?</h2>
+      <ul>
+        <li>Your name, email and phone are ready on every booking.</li>
+        <li>Sign back in to manage bookings and payments.</li>
+        <li>Get booking updates by email, SMS and in-app notifications.</li>
+      </ul>
+      <a class="aside-cta" href="/guest-login.html">I already have an account</a>
+    </aside>
   </main>
 
   <div id="toasts"></div>
   <script src="/js/api.js"></script>
   <script>
-    setRole("guest");
-    const profile = getGuestProfile();
-    if (profile) {
-      qs("name").value = profile.name || "";
-      qs("email").value = profile.email || "";
-      qs("phone").value = profile.phone || "";
-    }
-    qs("register-form").addEventListener("submit", (event) => {
+    const form = qs("register-form");
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      setGuestProfile({
-        name: qs("name").value.trim(),
-        email: qs("email").value.trim().toLowerCase(),
-        phone: qs("phone").value.trim(),
-      });
-      toast("Guest profile saved", "success");
-      window.location.href = "/guest.html";
+      const password = qs("password").value;
+      if (password !== qs("confirm-password").value) {
+        toast("Passwords do not match", "error");
+        return;
+      }
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      try {
+        const result = await api("/auth/guest/register", {
+          method: "POST",
+          role: "",
+          body: {
+            name: qs("name").value.trim(),
+            email: qs("email").value.trim().toLowerCase(),
+            phone: qs("phone").value.trim(),
+            password,
+          },
+        });
+        setRole("guest");
+        setGuestProfile({
+          id: result.account.id,
+          name: result.account.name,
+          email: result.account.email,
+          phone: result.account.phone,
+          account: true,
+        });
+        toast(result.message, "success");
+        window.location.href = "/guest.html";
+      } catch (err) {
+        toast(err.message, "error");
+      } finally {
+        submit.disabled = false;
+      }
     });
   </script>
 </body>

@@ -30,7 +30,9 @@ def list_staff(facade: HotelBookingFacade = Depends(get_facade),
 def create_staff(body: s.StaffCreateRequest,
                  facade: HotelBookingFacade = Depends(get_facade),
                  _: None = Depends(require_roles("admin"))):
-    return present_staff(facade.create_staff(body.name, body.email, body.role))
+    return present_staff(facade.create_staff(
+        body.name, body.email, body.role, body.password
+    ))
 
 
 @router.patch("/{staff_id}", response_model=s.StaffOut)

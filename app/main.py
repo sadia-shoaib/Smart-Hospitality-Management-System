@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import database
-from app.routes import booking, guest_requests, room, staff
+from app.routes import auth, booking, guest_requests, room, staff
 from app.models.errors import HotelError
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -42,11 +42,15 @@ app.include_router(room.router)
 app.include_router(booking.router)
 app.include_router(staff.router)
 app.include_router(guest_requests.router)
+app.include_router(auth.router)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES_ROOT = PROJECT_ROOT / "templates"
 STATIC_ROOT = PROJECT_ROOT / "static"
-FRONTEND_PAGES = {"index", "login", "register", "dashboard", "housekeeping", "guest", "admin"}
+FRONTEND_PAGES = {
+    "index", "login", "register", "dashboard", "housekeeping", "guest", "admin",
+    "guest-login", "receptionist-login", "housekeeping-login", "admin-login",
+}
 
 
 def _frontend_file(name: str):
@@ -61,7 +65,7 @@ def _frontend_file(name: str):
 
 @app.get("/", include_in_schema=False)
 def frontend_home():
-    return _frontend_file("index.html")
+    return _frontend_file("landing.html")
 
 
 @app.get("/{page}.html", include_in_schema=False)

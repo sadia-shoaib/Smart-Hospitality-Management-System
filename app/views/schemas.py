@@ -20,6 +20,22 @@ class GuestIn(BaseModel):
     phone: str = Field(min_length=7, max_length=20)
 
 
+class GuestAccountCreateRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=100)
+    email: str = Field(pattern=EMAIL_RE)
+    phone: str = Field(min_length=7, max_length=20)
+    password: str = Field(min_length=6, max_length=128)
+
+
+class GuestLoginRequest(BaseModel):
+    email: str = Field(pattern=EMAIL_RE)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class StaffLoginRequest(GuestLoginRequest):
+    role: Literal["receptionist", "housekeeping", "admin"]
+
+
 class BookingCreateRequest(BaseModel):
     guest: GuestIn
     room_type: Literal["single", "double", "suite"]
@@ -63,6 +79,19 @@ class GuestOut(BaseModel):
     phone: str
 
 
+class GuestAccountOut(BaseModel):
+    id: int
+    name: str
+    email: str
+    phone: str
+    role: Literal["guest"] = "guest"
+
+
+class GuestAuthOut(BaseModel):
+    message: str
+    account: GuestAccountOut
+
+
 class RoomOut(BaseModel):
     id: int
     number: str
@@ -101,10 +130,16 @@ class StaffOut(BaseModel):
     active: bool
 
 
+class StaffAuthOut(BaseModel):
+    message: str
+    account: StaffOut
+
+
 class StaffCreateRequest(BaseModel):
     name: str = Field(min_length=2, max_length=100)
     email: str = Field(pattern=EMAIL_RE)
     role: Literal["receptionist", "housekeeping", "admin"]
+    password: Optional[str] = Field(None, min_length=6, max_length=128)
 
 
 class StaffUpdateRequest(BaseModel):

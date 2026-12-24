@@ -182,14 +182,14 @@ async function assignRoom(id) {
 async function createStaff(event) {
   event.preventDefault();
   try {
-    const staff = await api("/staff", {
-      method: "POST",
-      body: {
-        name: qs("staff-name").value.trim(),
-        email: qs("staff-email").value.trim().toLowerCase(),
-        role: qs("staff-role").value,
-      },
-    });
+    const body = {
+      name: qs("staff-name").value.trim(),
+      email: qs("staff-email").value.trim().toLowerCase(),
+      role: qs("staff-role").value,
+    };
+    const password = qs("staff-password").value;
+    if (password) body.password = password;
+    const staff = await api("/staff", { method: "POST", body });
     toast(`Staff ${staff.name} added (${staff.role})`, "success");
     event.target.reset();
     await loadStaff();

@@ -11,8 +11,8 @@ from datetime import date, datetime, timezone
 from typing import List, Optional
 
 from app.models.booking_state import BLOCKING_STATES
-from app.models.entities import Booking, Guest, Room, Staff
-from app.models.errors import NotFoundError, RoomInUseError
+from app.models.entities import Booking, Guest, GuestAccount, Room, Staff
+from app.models.errors import ConflictError, NotFoundError, RoomInUseError
 
 
 class GuestRepository:
@@ -32,6 +32,40 @@ class GuestRepository:
             return Guest(id=r["id"], name=name, email=email, phone=phone)
         cur = self.conn.execute("INSERT INTO guests (name, email, phone) VALUES (?,?,?)", (name, email, phone))
         return Guest(id=cur.lastrowid, name=name, email=email, phone=phone)
+
+
+class AccountRepository:
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+
+    def create_guest(self, name: str, email: str, phone: str,
+                     password_hash: str) -> GuestAccount:
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        try:
+            cur = self.conn.execute(
+                "INSERT INTO guest_accounts (name, email, phone, password_hash, created_at) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (name, email, phone, password_hash, now),
+            )
+        except sqlite3.IntegrityError:
+            raise ConflictError("An account with this email already exists")
+        return GuestAccount(id=cur.lastrowid, name=name, email=email, phone=phone)
+
+    def find_guest_credentials(self, email: str):
+        row = self.conn.execute(
+            "SELECT * FROM guest_accounts WHERE email=?", (email,)
+        ).fetchone()
+        if not row:
+            return None
+        account = GuestAccount(
+            id=row["id"], name=row["name"], email=row["email"], phone=row["phone"]
+        )
+        return account, row["password_hash"]
+
+    def find_staff_credentials(self, email: str):
+        return self.conn.execute(
+            "SELECT * FROM staff WHERE email=?", (email,)
+        ).fetchone()
 
 
 class StaffRepository:
@@ -56,11 +90,16 @@ class StaffRepository:
             raise NotFoundError(f"No active staff with role '{role}'")
         return self._map(r)
 
-    def add(self, name: str, email: str, role: str) -> Staff:
-        cur = self.conn.execute(
-            "INSERT INTO staff (name, email, role, active) VALUES (?, ?, ?, 1)",
-            (name, email, role),
-        )
+    def add(self, name: str, email: str, role: str,
+            password_hash: str) -> Staff:
+        try:
+            cur = self.conn.execute(
+                "INSERT INTO staff (name, email, role, active, password_hash) "
+                "VALUES (?, ?, ?, 1, ?)",
+                (name, email, role, password_hash),
+            )
+        except sqlite3.IntegrityError:
+            raise ConflictError("A staff member with this email already exists")
         return self.get(cur.lastrowid)
 
     def get(self, staff_id: int) -> Staff:

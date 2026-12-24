@@ -16,6 +16,14 @@ CREATE TABLE IF NOT EXISTS guests (
     email TEXT NOT NULL UNIQUE,
     phone TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS guest_accounts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    phone TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS rooms (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     number TEXT NOT NULL UNIQUE,
@@ -59,7 +67,8 @@ CREATE TABLE IF NOT EXISTS staff (
     name TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE,
     role TEXT NOT NULL,
-    active INTEGER NOT NULL DEFAULT 1
+    active INTEGER NOT NULL DEFAULT 1,
+    password_hash TEXT
 );
 CREATE TABLE IF NOT EXISTS pricing_rules (
     rule TEXT PRIMARY KEY,
@@ -80,6 +89,17 @@ SEED_ROOMS = [
     ("101", "single"), ("102", "single"), ("103", "single"),
     ("201", "double"), ("202", "double"), ("203", "double"),
     ("301", "suite"), ("302", "suite"),
+]
+
+# Demo staff logins shown on each role's login page. Hashes are precomputed at 120k PBKDF2 rounds
+# so seeding a fresh database does not pay the hashing cost on every startup.
+SEED_STAFF = [
+    ("Demo Housekeeping", "housekeeping@example.com", "housekeeping",
+     "pbkdf2_sha256$120000$4d6ae3a8a1e3d153563e361def2761df$1ed73f203fb6ee5139a6daabb303a47803d59ca41b4b685ad99675b6fdf0b610"),
+    ("Front Desk Demo", "reception@example.com", "receptionist",
+     "pbkdf2_sha256$120000$c69506b18be147cff0d9f93a858f17ad$d58ee8832f9ad854524b8f3a098f8cc6329c9eba8819d92bd804571db6297e6a"),
+    ("System Admin", "admin@example.com", "admin",
+     "pbkdf2_sha256$120000$bb95dde4c8c4b0801ea5d3dfdb17f195$50fb58605573c07cc2d4b37f63cc510dfc4bb8fdefd6adc3a40886cc8ab45818"),
 ]
 
 
@@ -124,6 +144,9 @@ def init_db() -> None:
             }.items():
                 if column not in booking_columns:
                     conn.execute(f"ALTER TABLE bookings ADD COLUMN {column} {definition}")
+            staff_columns = {row["name"] for row in conn.execute("PRAGMA table_info(staff)")}
+            if "password_hash" not in staff_columns:
+                conn.execute("ALTER TABLE staff ADD COLUMN password_hash TEXT")
             if conn.execute("SELECT COUNT(*) FROM rooms").fetchone()[0] == 0:
                 conn.executemany(
                     "INSERT INTO rooms (number, room_type, price_per_night, amenities) VALUES (?, ?, ?, ?)",
@@ -132,12 +155,21 @@ def init_db() -> None:
                         for n, t in SEED_ROOMS
                     ],
                 )
-            if conn.execute("SELECT COUNT(*) FROM staff").fetchone()[0] == 0:
-                conn.execute(
-                    "INSERT INTO staff (name, email, role, active) "
-                    "VALUES ('Demo Housekeeping', 'housekeeping@example.com', "
-                    "'housekeeping', 1)"
-                )
+            for name, email, role, password_hash in SEED_STAFF:
+                existing = conn.execute(
+                    "SELECT id, password_hash FROM staff WHERE email=?", (email,)
+                ).fetchone()
+                if existing is None:
+                    conn.execute(
+                        "INSERT INTO staff (name, email, role, active, password_hash) "
+                        "VALUES (?, ?, ?, 1, ?)",
+                        (name, email, role, password_hash),
+                    )
+                elif existing["password_hash"] is None:
+                    conn.execute(
+                        "UPDATE staff SET password_hash=? WHERE id=?",
+                        (password_hash, existing["id"]),
+                    )
             if conn.execute("SELECT COUNT(*) FROM pricing_rules").fetchone()[0] == 0:
                 conn.executemany(
                     "INSERT INTO pricing_rules (rule, surcharge_rate, tax_rate) "

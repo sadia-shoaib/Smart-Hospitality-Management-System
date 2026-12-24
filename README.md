@@ -74,24 +74,39 @@ PENDING --pay--> CONFIRMED --room-ready--> (room_ready=true) --check-in--> CHECK
 | GET/POST/PATCH/DELETE | `/staff`, `/staff/{id}` | Admin staff management |
 | GET | `/analytics` | occupancy, paid revenue, booking count, top room type |
 | GET | `/housekeeping/notifications` | housekeeping observer queue |
+| POST | `/auth/guest/register`, `/auth/guest/login` | Guest account creation and sign-in |
+| POST | `/auth/staff/login` | Role-specific staff sign-in (`receptionist`, `housekeeping`, `admin`) |
 
-Errors share one shape: `{"error": {"type", "message"}}` with 402 (payment declined), 404, 409 (illegal state /
-no availability), 422 (validation).
+Errors share one shape: `{"error": {"type", "message"}}` with 401 (bad credentials), 402 (payment declined),
+403 (wrong role/inactive staff), 404, 409 (illegal state / no availability / duplicate account), 422 (validation).
+
+Demo staff credentials (seeded on first start):
+
+| Portal | Email | Password |
+|---|---|---|
+| Front desk | `reception@example.com` | `frontdesk123` |
+| Housekeeping | `housekeeping@example.com` | `housekeeping123` |
+| Admin | `admin@example.com` | `admin123` |
 
 Demo magic values: card numbers ending `0002` are declined; online token `fail` is declined.
 
-## Frontend portals
+## Frontend pages
 
-* `/guest.html` — guest room browsing, booking history, notifications, printable receipts
+* `/` — public landing page with live availability, PKR room rates, and portal entry points
+* `/register.html` — guest account signup (stored in SQLite with PBKDF2-hashed passwords)
+* `/guest-login.html`, `/receptionist-login.html`, `/housekeeping-login.html`, `/admin-login.html` — separate themed sign-in pages per role
+* `/login.html` — sign-in hub linking to all four role logins
+* `/guest.html` — guest booking, payment, cancellation, and notifications
 * `/dashboard.html` — front desk booking, payment, lifecycle, and guest-request queue
 * `/housekeeping.html` — rooms needing cleaning and mark-cleaned actions
 * `/admin.html` — analytics, room/staff CRUD, and pricing-rule configuration
 
-Role selection is persisted in `localStorage`. Sensitive APIs accept `X-User-Role`; missing
-headers remain compatible with the local demo/tests, while supplied wrong roles receive HTTP 403.
+Guest accounts and staff logins are verified by the API. The selected role is also persisted in
+`localStorage`; sensitive APIs accept `X-User-Role`, with missing headers kept compatible for the
+local demo/tests, while supplied wrong roles receive HTTP 403.
 
 ## Simplifications (production notes)
 * Payment gateways, email and SMS are simulated. Replace the strategy `pay()` bodies and `_PersistingNotifier.update()`.
-* `X-User-Role` is a lightweight demo guard, not authentication. Replace it with real identity/tokens for production.
+* Login endpoints verify email/password and issue no session token; `X-User-Role` remains a lightweight demo guard. Replace it with signed tokens/cookies for production.
 * Check-in is not date-restricted so the demo can run in one sitting. PENDING bookings hold a room until paid or cancelled; add an expiry job if needed.
 * Allocation is race-safe enough for SQLite demos; for PostgreSQL use `SELECT ... FOR UPDATE` or an exclusion constraint.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login · Smart Hospitality</title>
+  <title>Sign in · Smart Hospitality</title>
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/staff.css">
 </head>
@@ -12,52 +12,53 @@
     <a class="brand" href="/"><span class="brand-mark">H</span>Smart Hospitality</a>
     <nav class="nav">
       <a href="/">Home</a>
-      <a href="/login.html" class="active">Login</a>
-      <a href="/register.html">Register</a>
+      <a href="/login.html" class="active">Sign in</a>
+      <a href="/register.html">Create guest account</a>
+      <a href="/index.html">Portals</a>
     </nav>
   </header>
 
   <main class="container">
     <div class="page-head">
-      <h1>Choose your portal</h1>
-      <p>Each user type gets its own theme and allowed operations. This demo stores the selected role locally; sensitive APIs accept the <code>X-User-Role</code> header.</p>
+      <h1>Choose your portal to sign in</h1>
+      <p>Each role has its own login page, credentials and theme. Guests can create an account before signing in.</p>
     </div>
 
     <section class="grid grid-2">
       <div class="card stack">
         <h2>Guest</h2>
-        <p class="muted">Warm, photo-led theme. Browse rooms, create bookings, pay and cancel.</p>
-        <button class="btn btn-primary" data-role="guest" data-home="/guest.html">Continue as guest</button>
+        <p class="muted">Warm, photo-led theme. Create an account, browse rooms, book a stay, pay and cancel.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="/guest-login.html">Guest sign in</a>
+          <a class="btn" href="/register.html">Create account</a>
+        </div>
       </div>
       <div class="card stack">
         <h2>Front desk</h2>
         <p class="muted">Neutral blue theme. Manage bookings, payments, check-in/out and guest requests.</p>
-        <button class="btn btn-primary" data-role="receptionist" data-home="/dashboard.html">Continue as front desk</button>
+        <div class="row">
+          <a class="btn btn-primary" href="/receptionist-login.html">Front desk sign in</a>
+        </div>
       </div>
       <div class="card stack">
         <h2>Housekeeping</h2>
         <p class="muted">High-contrast theme with large touch buttons. Clean rooms and view the housekeeping queue.</p>
-        <button class="btn btn-primary" data-role="housekeeping" data-home="/housekeeping.html">Continue as housekeeping</button>
+        <div class="row">
+          <a class="btn btn-primary" href="/housekeeping-login.html">Housekeeping sign in</a>
+        </div>
       </div>
       <div class="card stack">
         <h2>Admin</h2>
         <p class="muted">Minimal dark theme. Analytics, rooms, staff, pricing rules and assignments.</p>
-        <button class="btn btn-primary" data-role="admin" data-home="/admin.html">Continue as admin</button>
+        <div class="row">
+          <a class="btn btn-primary" href="/admin-login.html">Admin sign in</a>
+        </div>
       </div>
     </section>
   </main>
 
   <div id="toasts"></div>
   <script src="/js/api.js"></script>
-  <script>
-    setRoleChip();
-    document.querySelectorAll("[data-role]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setRole(btn.dataset.role);
-        toast(`Signed in as ${PORTALS[btn.dataset.role].label}`, "success");
-        window.location.href = btn.dataset.home;
-      });
-    });
-  </script>
+  <script>setRoleChip();</script>
 </body>
 </html>

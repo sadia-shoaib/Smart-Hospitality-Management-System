@@ -5,19 +5,26 @@ function renderProfile() {
   const p = getGuestProfile();
   if (!p) {
     qs("profile-card").innerHTML = `
-      <h2>Guest profile</h2>
-      <p class="muted">No profile saved on this device yet.</p>
-      <a class="btn" href="/register.html">Set up profile</a>`;
+      <h2>Guest account</h2>
+      <p class="muted">Sign in to your guest account or create one to pre-fill your details and manage bookings.</p>
+      <div class="row" style="margin-top:10px;">
+        <a class="btn btn-primary" href="/guest-login.html">Sign in</a>
+        <a class="btn" href="/register.html">Create account</a>
+      </div>`;
     return;
   }
   qs("profile-card").innerHTML = `
-    <h2>Guest profile</h2>
+    <h2>${p.account ? "Signed-in guest" : "Guest profile"}</h2>
     <dl class="kv">
       <div><dt>Name</dt><dd>${escapeHtml(p.name)}</dd></div>
       <div><dt>Email</dt><dd>${escapeHtml(p.email)}</dd></div>
       <div><dt>Phone</dt><dd>${escapeHtml(p.phone)}</dd></div>
     </dl>
-    <div class="row" style="margin-top:10px;"><a class="btn btn-sm" href="/register.html">Edit profile</a></div>`;
+    <div class="row" style="margin-top:10px;">
+      ${p.account
+        ? '<button class="btn btn-sm" type="button" data-guest-signout>Sign out</button>'
+        : '<a class="btn btn-sm" href="/register.html">Create account</a><a class="btn btn-sm" href="/guest-login.html">Sign in</a>'}
+    </div>`;
 }
 
 function prefillGuest() {
@@ -214,6 +221,12 @@ async function initGuest() {
   qs("pay-method").addEventListener("change", syncPaymentFields);
   qs("pay-form").addEventListener("submit", submitPayment);
   qs("pay-close").addEventListener("click", () => qs("pay-panel").classList.add("hidden"));
+  qs("profile-card").addEventListener("click", (event) => {
+    if (!event.target.closest("[data-guest-signout]")) return;
+    localStorage.removeItem(PROFILE_KEY);
+    toast("Signed out of guest account", "info");
+    renderProfile();
+  });
   syncPaymentFields();
 }
 

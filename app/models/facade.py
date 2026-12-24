@@ -21,13 +21,20 @@ from typing import List, Optional
 
 from app.models.booking_builder import BookingDraft
 from app.models.booking_state import PAID, PENDING_COLLECTION
-from app.models.entities import Booking, Guest, Room, Staff
-from app.models.errors import BookingStateError, NoAvailabilityError, PaymentFailedError
+from app.models.entities import Booking, Guest, GuestAccount, Room, Staff
+from app.models.errors import (
+    AuthenticationError,
+    BookingStateError,
+    ForbiddenError,
+    NoAvailabilityError,
+    PaymentFailedError,
+)
 from app.models.events import BookingEvent, BookingEventType as E
 from app.models.observers import BookingEventSubject
 from app.models.payment_strategies import PaymentProcessor, PaymentStrategyFactory
 from app.models.pricing_strategies import PricingProcessor, PricingStrategyFactory
 from app.models.repositories import (
+    AccountRepository,
     AnalyticsRepository,
     BookingRepository,
     GuestRepository,
@@ -37,6 +44,9 @@ from app.models.repositories import (
     RoomRepository,
     StaffRepository,
 )
+from app.models.security import hash_password, verify_password
+
+DEFAULT_STAFF_PASSWORD = "welcome123"
 
 
 @dataclass
@@ -61,6 +71,7 @@ class HotelBookingFacade:
         self._staff = StaffRepository(conn)
         self._pricing_rules = PricingRuleRepository(conn)
         self._guest_requests = GuestRequestRepository(conn)
+        self._accounts = AccountRepository(conn)
 
     # ---------------------------------------------------------------- queries
     def list_rooms(self) -> List[Room]:
@@ -137,9 +148,13 @@ class HotelBookingFacade:
     def get_staff(self, staff_id: int) -> Staff:
         return self._staff.get(staff_id)
 
-    def create_staff(self, name: str, email: str, role: str) -> Staff:
+    def create_staff(self, name: str, email: str, role: str,
+                     password: Optional[str] = None) -> Staff:
         with self.conn:
-            return self._staff.add(name, email, role)
+            return self._staff.add(
+                name.strip(), email.strip().lower(), role,
+                hash_password(password or DEFAULT_STAFF_PASSWORD),
+            )
 
     def update_staff(self, staff_id: int, name: str, email: str, role: str,
                      active: bool) -> Staff:
@@ -150,6 +165,30 @@ class HotelBookingFacade:
     def delete_staff(self, staff_id: int) -> None:
         with self.conn:
             self._staff.delete(staff_id)
+
+    # ---------------------------------------------------------------- accounts
+    def register_guest_account(self, name: str, email: str, phone: str,
+                               password: str) -> GuestAccount:
+        with self.conn:
+            return self._accounts.create_guest(
+                name.strip(), email.strip().lower(), phone.strip(),
+                hash_password(password),
+            )
+
+    def authenticate_guest(self, email: str, password: str) -> GuestAccount:
+        record = self._accounts.find_guest_credentials(email.strip().lower())
+        if not record or not verify_password(password, record[1]):
+            raise AuthenticationError("Invalid email or password")
+        return record[0]
+
+    def authenticate_staff(self, email: str, password: str, role: str) -> Staff:
+        row = self._accounts.find_staff_credentials(email.strip().lower())
+        if not row or row["role"] != role or not verify_password(password, row["password_hash"]):
+            raise AuthenticationError(f"Invalid email or password for the {role} portal")
+        if not row["active"]:
+            raise ForbiddenError("This staff account is inactive")
+        return Staff(id=row["id"], name=row["name"], email=row["email"],
+                     role=row["role"], active=bool(row["active"]))
 
     # ---------------------------------------------------------------- commands
     def create_booking(self, draft: BookingDraft) -> BookingBundle:

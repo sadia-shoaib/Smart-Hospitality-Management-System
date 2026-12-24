@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin sign in · Smart Hospitality</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">H</span>Smart Hospitality</a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/receptionist-login.html">Front desk</a>
+      <a href="/housekeeping-login.html">Housekeeping</a>
+      <a href="/admin-login.html" class="active">Admin sign in</a>
+      <a href="/login.html">All portals</a>
+    </nav>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card">
+      <a class="back-link" href="/">← Back to landing page</a>
+      <span class="auth-badge">Admin</span>
+      <h1>Admin sign in</h1>
+      <p class="auth-lede">Use your administrator credentials to manage analytics, rooms, staff, pricing rules and assignments.</p>
+      <form id="login-form" class="stack">
+        <label class="field">Admin email
+          <input id="login-email" type="email" required autocomplete="username" placeholder="admin@example.com">
+        </label>
+        <label class="field">Password
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Your password">
+        </label>
+        <button class="btn btn-primary btn-lg" type="submit">Sign in to admin</button>
+        <p class="auth-switch">Not an admin? <a href="/login.html">Choose another portal</a></p>
+      </form>
+    </section>
+
+    <aside class="auth-aside">
+      <span class="aside-kicker">Admin console</span>
+      <h2>Full visibility, full control</h2>
+      <ul>
+        <li>Track occupancy, paid revenue and top room types.</li>
+        <li>Manage room inventory, amenities and nightly rates.</li>
+        <li>Create staff accounts and tune pricing rules.</li>
+      </ul>
+      <div class="demo-box">
+        <strong>Demo credentials</strong>
+        Email: <code>admin@example.com</code><br>
+        Password: <code>admin123</code>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toasts"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+  <script>initLoginPage("admin");</script>
+</body>
+</html>
