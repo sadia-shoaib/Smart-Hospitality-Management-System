@@ -4,61 +4,101 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign in · Smart Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/staff.css">
+  <link rel="stylesheet" href="/css/auth.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">H</span>Smart Hospitality</a>
-    <nav class="nav">
-      <a href="/">Home</a>
-      <a href="/login.html" class="active">Sign in</a>
-      <a href="/register.html">Create guest account</a>
-      <a href="/index.html">Portals</a>
-    </nav>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a class="auth-brand" href="/">
+      <span class="auth-brand-mark">H</span>
+      <span class="auth-brand-name">Smart<span>Hospitality</span></span>
+    </a>
+    <a class="auth-top-link" href="/register.html">Create account</a>
   </header>
 
-  <main class="container">
-    <div class="page-head">
-      <h1>Choose your portal to sign in</h1>
-      <p>Each role has its own login page, credentials and theme. Guests can create an account before signing in.</p>
-    </div>
+  <main class="auth-shell">
+    <aside class="auth-art">
+      <span class="auth-orb orb-one"></span>
+      <span class="auth-orb orb-two"></span>
+      <div class="auth-art-content">
+        <span class="art-eyebrow">One door for every role</span>
+        <h2>Pick up right where you left off.</h2>
+        <p class="art-copy">Guests, front desk, housekeeping and administrators each have a dedicated sign-in page with the right workspace behind it.</p>
+        <blockquote class="art-quote">
+          “Hospitality is simply love made visible.”
+          <cite>— Will Durant</cite>
+        </blockquote>
+        <div class="art-badges">
+          <span>4 role portals</span>
+          <span>Hashed passwords</span>
+          <span>PKR pricing</span>
+        </div>
+      </div>
+    </aside>
 
-    <section class="grid grid-2">
-      <div class="card stack">
-        <h2>Guest</h2>
-        <p class="muted">Warm, photo-led theme. Create an account, browse rooms, book a stay, pay and cancel.</p>
-        <div class="row">
-          <a class="btn btn-primary" href="/guest-login.html">Guest sign in</a>
-          <a class="btn" href="/register.html">Create account</a>
+    <section class="auth-card-wrap">
+      <div class="auth-card wide">
+        <a class="auth-close" href="/" aria-label="Back to landing page">×</a>
+        <div class="auth-icon" aria-hidden="true">◈</div>
+        <span class="auth-role">Smart Hospitality</span>
+        <h1>Sign in to your portal</h1>
+        <p class="auth-sub">Choose a workspace role to open its dedicated sign-in page.</p>
+
+        <div class="portal-options">
+          <a class="portal-option guest" href="/guest-login.html">
+            <span class="portal-icon" aria-hidden="true">G</span>
+            <span class="portal-text"><strong>Guest</strong><span>Book, pay &amp; manage your stay</span></span>
+            <span class="portal-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="portal-option receptionist" href="/receptionist-login.html">
+            <span class="portal-icon" aria-hidden="true">F</span>
+            <span class="portal-text"><strong>Front desk staff</strong><span>Bookings, payments &amp; check-in</span></span>
+            <span class="portal-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="portal-option housekeeping" href="/housekeeping-login.html">
+            <span class="portal-icon" aria-hidden="true">H</span>
+            <span class="portal-text"><strong>Housekeeping</strong><span>Cleaning queue &amp; room status</span></span>
+            <span class="portal-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="portal-option admin" href="/admin-login.html">
+            <span class="portal-icon" aria-hidden="true">A</span>
+            <span class="portal-text"><strong>Administrator</strong><span>Analytics, staff &amp; pricing rules</span></span>
+            <span class="portal-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
-      </div>
-      <div class="card stack">
-        <h2>Front desk</h2>
-        <p class="muted">Neutral blue theme. Manage bookings, payments, check-in/out and guest requests.</p>
-        <div class="row">
-          <a class="btn btn-primary" href="/receptionist-login.html">Front desk sign in</a>
+
+        <div class="auth-divider"><span>Or try a demo account</span></div>
+        <div class="demo-row">
+          <button class="demo-btn" type="button" data-demo-role="guest" data-demo-email="guest@example.com" data-demo-password="guest123">
+            <strong>Demo Guest</strong>
+            <span>guest@example.com</span>
+          </button>
+          <button class="demo-btn" type="button" data-demo-role="receptionist" data-demo-email="reception@example.com" data-demo-password="frontdesk123">
+            <strong>Demo Front Desk</strong>
+            <span>reception@example.com</span>
+          </button>
+          <button class="demo-btn" type="button" data-demo-role="housekeeping" data-demo-email="housekeeping@example.com" data-demo-password="housekeeping123">
+            <strong>Demo Housekeeping</strong>
+            <span>housekeeping@example.com</span>
+          </button>
+          <button class="demo-btn" type="button" data-demo-role="admin" data-demo-email="admin@example.com" data-demo-password="admin123">
+            <strong>Demo Admin</strong>
+            <span>admin@example.com</span>
+          </button>
         </div>
-      </div>
-      <div class="card stack">
-        <h2>Housekeeping</h2>
-        <p class="muted">High-contrast theme with large touch buttons. Clean rooms and view the housekeeping queue.</p>
-        <div class="row">
-          <a class="btn btn-primary" href="/housekeeping-login.html">Housekeeping sign in</a>
-        </div>
-      </div>
-      <div class="card stack">
-        <h2>Admin</h2>
-        <p class="muted">Minimal dark theme. Analytics, rooms, staff, pricing rules and assignments.</p>
-        <div class="row">
-          <a class="btn btn-primary" href="/admin-login.html">Admin sign in</a>
-        </div>
+
+        <p class="auth-note">Demo buttons sign you in instantly and open the matching portal.</p>
+        <p class="auth-switch">New to Smart Hospitality? <a href="/register.html">Create an account</a></p>
       </div>
     </section>
   </main>
 
   <div id="toasts"></div>
   <script src="/js/api.js"></script>
-  <script>setRoleChip();</script>
+  <script src="/js/login.js"></script>
+  <script>initPortalHub();</script>
 </body>
 </html>

@@ -4,54 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Housekeeping sign in · Smart Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/housekeeping.css">
   <link rel="stylesheet" href="/css/auth.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">H</span>Smart Hospitality</a>
-    <nav class="nav">
-      <a href="/">Home</a>
-      <a href="/receptionist-login.html">Front desk</a>
-      <a href="/housekeeping-login.html" class="active">Housekeeping sign in</a>
-      <a href="/admin-login.html">Admin</a>
-      <a href="/login.html">All portals</a>
-    </nav>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a class="auth-brand" href="/">
+      <span class="auth-brand-mark">H</span>
+      <span class="auth-brand-name">Smart<span>Hospitality</span></span>
+    </a>
+    <a class="auth-top-link" href="/login.html">All portals</a>
   </header>
 
   <main class="auth-shell">
-    <section class="auth-card">
-      <a class="back-link" href="/">← Back to landing page</a>
-      <span class="auth-badge">Housekeeping</span>
-      <h1>Housekeeping sign in</h1>
-      <p class="auth-lede">Use your housekeeping credentials to see assigned rooms, mark them cleaned and send updates.</p>
-      <form id="login-form" class="stack">
-        <label class="field">Work email
-          <input id="login-email" type="email" required autocomplete="username" placeholder="housekeeping@example.com">
-        </label>
-        <label class="field">Password
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Your password">
-        </label>
-        <button class="btn btn-primary btn-lg" type="submit">Sign in to housekeeping</button>
-        <p class="auth-switch">Not housekeeping? <a href="/login.html">Choose another portal</a></p>
-      </form>
-    </section>
-
-    <aside class="auth-aside">
-      <span class="aside-kicker">Housekeeping</span>
-      <h2>Keep rooms ready</h2>
-      <ul>
-        <li>See rooms that need cleaning and your assigned queue.</li>
-        <li>Large touch-friendly buttons for quick updates.</li>
-        <li>Mark rooms cleaned to return them to availability.</li>
-      </ul>
-      <div class="demo-box">
-        <strong>Demo credentials</strong>
-        Email: <code>housekeeping@example.com</code><br>
-        Password: <code>housekeeping123</code>
+    <aside class="auth-art">
+      <span class="auth-orb orb-one"></span>
+      <span class="auth-orb orb-two"></span>
+      <div class="auth-art-content">
+        <span class="art-eyebrow">Rooms ready, always</span>
+        <h2>A fresh room tells the whole story.</h2>
+        <p class="art-copy">See what needs cleaning, mark rooms ready and keep the front desk in sync — all in a tap.</p>
+        <blockquote class="art-quote">
+          “Care is in the details you notice before you're asked.”
+          <cite>— Smart Hospitality</cite>
+        </blockquote>
+        <div class="art-badges">
+          <span>Assigned rooms</span>
+          <span>One-tap updates</span>
+          <span>Live sync</span>
+        </div>
       </div>
     </aside>
+
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <a class="auth-close" href="/" aria-label="Back to landing page">×</a>
+        <div class="auth-icon" aria-hidden="true">⌂</div>
+        <span class="auth-role">Housekeeping portal</span>
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Sign in to your cleaning queue and room assignments.</p>
+
+        <form id="login-form" class="auth-form">
+          <label class="form-field">
+            <span class="field-label">Work email</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input id="login-email" type="email" required autocomplete="username" placeholder="housekeeping@example.com">
+            </span>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Password</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">◉</span>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Your password">
+              <button class="pw-toggle" type="button" data-toggle-password="login-password" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Login <span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="auth-divider"><span>Or continue with a demo</span></div>
+        <div class="demo-row single">
+          <button class="demo-btn" type="button" data-demo-email="housekeeping@example.com" data-demo-password="housekeeping123">
+            <strong>Demo Housekeeping</strong>
+            <span>housekeeping@example.com · housekeeping123</span>
+          </button>
+        </div>
+
+        <p class="auth-switch">Need a different role? <a href="/login.html">Choose your portal</a></p>
+        <nav class="auth-tabs" aria-label="Role login pages">
+          <a href="/guest-login.html">Guest</a>
+          <a href="/receptionist-login.html">Front desk</a>
+          <a href="/housekeeping-login.html" class="active">Housekeeping</a>
+          <a href="/admin-login.html">Admin</a>
+        </nav>
+      </div>
+    </section>
   </main>
 
   <div id="toasts"></div>

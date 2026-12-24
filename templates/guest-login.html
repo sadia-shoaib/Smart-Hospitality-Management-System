@@ -4,49 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guest sign in · Smart Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/guest.css">
   <link rel="stylesheet" href="/css/auth.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">H</span>Smart Hospitality</a>
-    <nav class="nav">
-      <a href="/">Home</a>
-      <a href="/guest-login.html" class="active">Guest sign in</a>
-      <a href="/register.html">Create account</a>
-      <a href="/login.html">All portals</a>
-    </nav>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a class="auth-brand" href="/">
+      <span class="auth-brand-mark">H</span>
+      <span class="auth-brand-name">Smart<span>Hospitality</span></span>
+    </a>
+    <a class="auth-top-link" href="/login.html">All portals</a>
   </header>
 
   <main class="auth-shell">
-    <section class="auth-card">
-      <a class="back-link" href="/">← Back to landing page</a>
-      <span class="auth-badge">Guest portal</span>
-      <h1>Welcome back</h1>
-      <p class="auth-lede">Sign in to your guest account, then check availability, book a room and manage your stay.</p>
-      <form id="login-form" class="stack">
-        <label class="field">Email
-          <input id="login-email" type="email" required autocomplete="email" placeholder="ayesha@example.com">
-        </label>
-        <label class="field">Password
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Your password">
-        </label>
-        <button class="btn btn-primary btn-lg" type="submit">Sign in as guest</button>
-        <p class="auth-switch">New to Smart Hospitality? <a href="/register.html">Create a guest account</a></p>
-      </form>
-    </section>
-
-    <aside class="auth-aside">
-      <span class="aside-kicker">Guest account</span>
-      <h2>Your stay, in one place</h2>
-      <ul>
-        <li>Browse single rooms, doubles and suites with live PKR rates.</li>
-        <li>Pay by cash at check-in, card or online wallet.</li>
-        <li>Follow email, SMS and in-app updates for your booking.</li>
-      </ul>
-      <a class="aside-cta" href="/register.html">Create a new guest account</a>
+    <aside class="auth-art">
+      <span class="auth-orb orb-one"></span>
+      <span class="auth-orb orb-two"></span>
+      <div class="auth-art-content">
+        <span class="art-eyebrow">The art of a better stay</span>
+        <h2>Make every arrival feel like coming home.</h2>
+        <p class="art-copy">Sign in to book rooms in PKR, pay the way you prefer and follow every update in one place.</p>
+        <blockquote class="art-quote">
+          “Hospitality is simply love made visible.”
+          <cite>— Will Durant</cite>
+        </blockquote>
+        <div class="art-badges">
+          <span>PKR pricing</span>
+          <span>Cash · Card · Online</span>
+          <span>24/7 alerts</span>
+        </div>
+      </div>
     </aside>
+
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <a class="auth-close" href="/" aria-label="Back to landing page">×</a>
+        <div class="auth-icon" aria-hidden="true">♙</div>
+        <span class="auth-role">Guest portal</span>
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Sign in to pick up where you left off.</p>
+
+        <form id="login-form" class="auth-form">
+          <label class="form-field">
+            <span class="field-label">Email</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.com">
+            </span>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Password</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">◉</span>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Your password">
+              <button class="pw-toggle" type="button" data-toggle-password="login-password" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Login <span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="auth-divider"><span>Or continue with a demo</span></div>
+        <div class="demo-row single">
+          <button class="demo-btn" type="button" data-demo-email="guest@example.com" data-demo-password="guest123">
+            <strong>Demo Guest</strong>
+            <span>guest@example.com · guest123</span>
+          </button>
+        </div>
+
+        <p class="auth-switch">New to Smart Hospitality? <a href="/register.html">Create an account</a></p>
+        <nav class="auth-tabs" aria-label="Role login pages">
+          <a href="/guest-login.html" class="active">Guest</a>
+          <a href="/receptionist-login.html">Front desk</a>
+          <a href="/housekeeping-login.html">Housekeeping</a>
+          <a href="/admin-login.html">Admin</a>
+        </nav>
+      </div>
+    </section>
   </main>
 
   <div id="toasts"></div>

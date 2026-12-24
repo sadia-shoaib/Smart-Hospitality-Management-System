@@ -4,63 +4,101 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create guest account · Smart Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/guest.css">
   <link rel="stylesheet" href="/css/auth.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">H</span>Smart Hospitality</a>
-    <nav class="nav">
-      <a href="/">Home</a>
-      <a href="/guest-login.html">Guest sign in</a>
-      <a href="/register.html" class="active">Create account</a>
-      <a href="/login.html">All portals</a>
-    </nav>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a class="auth-brand" href="/">
+      <span class="auth-brand-mark">H</span>
+      <span class="auth-brand-name">Smart<span>Hospitality</span></span>
+    </a>
+    <a class="auth-top-link" href="/login.html">All portals</a>
   </header>
 
   <main class="auth-shell">
-    <section class="auth-card">
-      <a class="back-link" href="/">← Back to landing page</a>
-      <span class="auth-badge">Guest signup</span>
-      <h1>Create your guest account</h1>
-      <p class="auth-lede">Save your details once, then sign in to book rooms, pay in PKR and follow your stay notifications.</p>
-      <form id="register-form" class="stack">
-        <label class="field">Full name
-          <input id="name" required minlength="2" autocomplete="name" placeholder="Ayesha Khan">
-        </label>
-        <label class="field">Email
-          <input id="email" type="email" required autocomplete="email" placeholder="ayesha@example.com">
-        </label>
-        <label class="field">Phone
-          <input id="phone" required minlength="7" autocomplete="tel" placeholder="+923001234567">
-        </label>
-        <label class="field">Password
-          <input id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
-        </label>
-        <label class="field">Confirm password
-          <input id="confirm-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Re-enter your password">
-        </label>
-        <button class="btn btn-primary btn-lg" type="submit">Create account</button>
-        <p class="auth-switch">Already have an account? <a href="/guest-login.html">Sign in</a></p>
-      </form>
-    </section>
-
-    <aside class="auth-aside">
-      <span class="aside-kicker">Guest account</span>
-      <h2>Why create an account?</h2>
-      <ul>
-        <li>Your name, email and phone are ready on every booking.</li>
-        <li>Sign back in to manage bookings and payments.</li>
-        <li>Get booking updates by email, SMS and in-app notifications.</li>
-      </ul>
-      <a class="aside-cta" href="/guest-login.html">I already have an account</a>
+    <aside class="auth-art">
+      <span class="auth-orb orb-one"></span>
+      <span class="auth-orb orb-two"></span>
+      <div class="auth-art-content">
+        <span class="art-eyebrow">Your next chapter starts here</span>
+        <h2>Good stays start with a warm welcome.</h2>
+        <p class="art-copy">Save your details once, then book rooms in PKR, pay your way and follow every update from confirmation to checkout.</p>
+        <blockquote class="art-quote">
+          “The best journeys bring you home.”
+          <cite>— Smart Hospitality</cite>
+        </blockquote>
+        <div class="art-badges">
+          <span>Instant booking</span>
+          <span>3 payment modes</span>
+          <span>24/7 alerts</span>
+        </div>
+      </div>
     </aside>
+
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <a class="auth-close" href="/" aria-label="Back to landing page">×</a>
+        <div class="auth-icon" aria-hidden="true">✧</div>
+        <span class="auth-role">Guest signup</span>
+        <h1>Create account</h1>
+        <p class="auth-sub">A better stay is just around the corner.</p>
+
+        <form id="register-form" class="auth-form">
+          <label class="form-field">
+            <span class="field-label">Full name</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">♙</span>
+              <input id="name" required minlength="2" autocomplete="name" placeholder="Ayesha Khan">
+            </span>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Email</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+            </span>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Phone</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">☎</span>
+              <input id="phone" required minlength="7" autocomplete="tel" placeholder="+923001234567">
+            </span>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Password</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">◉</span>
+              <input id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+              <button class="pw-toggle" type="button" data-toggle-password="password" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <label class="form-field">
+            <span class="field-label">Confirm password</span>
+            <span class="input-wrap">
+              <span class="input-icon" aria-hidden="true">◉</span>
+              <input id="confirm-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Re-enter your password">
+              <button class="pw-toggle" type="button" data-toggle-password="confirm-password" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Create Account <span aria-hidden="true">→</span></button>
+        </form>
+
+        <p class="auth-note">Your password is stored as a salted PBKDF2 hash — never in plain text.</p>
+        <p class="auth-switch">Already have an account? <a href="/guest-login.html">Login</a></p>
+      </div>
+    </section>
   </main>
 
   <div id="toasts"></div>
   <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
   <script>
+    bindPasswordToggles();
     const form = qs("register-form");
     form.addEventListener("submit", async (event) => {
       event.preventDefault();

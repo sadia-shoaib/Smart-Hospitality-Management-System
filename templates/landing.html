@@ -3,202 +3,332 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Hospitality · Stay, managed simply</title>
+  <title>Smart Hospitality — Hospitality, made effortless.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/landing.css">
 </head>
 <body class="landing">
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-mark">H</span>
-      Smart Hospitality
-    </a>
-    <nav class="nav">
-      <a href="#rooms">Rooms &amp; rates</a>
-      <a href="#experiences">Why us</a>
-      <a href="#portals">Staff portals</a>
-      <a href="/login.html">Sign in</a>
-      <a class="btn btn-sm btn-primary" href="/register.html">Create guest account</a>
-    </nav>
+  <header class="lp-topnav">
+    <div class="lp-container lp-nav-inner">
+      <a class="lp-brand" href="/">
+        <span class="lp-brand-mark">H</span>
+        <span class="lp-brand-name">Smart<span>Hospitality</span></span>
+      </a>
+      <nav class="lp-nav">
+        <a href="#rooms">Rooms &amp; rates</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <div class="lp-nav-actions">
+        <a class="lp-login-link" href="/login.html">Login</a>
+        <a class="btn btn-primary btn-sm" href="/register.html">Sign Up <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </header>
 
-  <main class="landing-wrap">
-    <section class="landing-hero">
-      <div>
-        <span class="eyebrow">Smart Hospitality · Pakistan</span>
-        <h1>A calmer way to <em>stay</em> and run your hotel.</h1>
-        <p class="lede">
-          Book a room in a few clicks, pay the way you prefer in Pakistani Rupees,
-          and let one connected system handle check-in, housekeeping and guest updates.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/register.html">Create guest account</a>
-          <a class="btn btn-outline" href="/login.html">Sign in to your portal</a>
-          <a class="btn btn-outline" href="#rooms">View rooms &amp; rates</a>
-        </div>
-        <div class="hero-note">
-          <span><b>Rs</b> prices in PKR</span>
-          <span><b>Cash, card or online</b> payment</span>
-          <span><b>Live</b> room availability</span>
-        </div>
-      </div>
-
-      <aside class="hero-visual" aria-label="Live hotel availability">
-        <div class="visual-top">
-          <span class="visual-label">Live from the front desk</span>
-          <span class="visual-pill"><span class="live-dot"></span> Live</span>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><div class="value" id="stat-rooms">—</div><div class="label">Rooms</div></div>
-          <div class="hero-stat"><div class="value" id="stat-available">—</div><div class="label">Available now</div></div>
-          <div class="hero-stat"><div class="value" id="stat-types">—</div><div class="label">Room types</div></div>
-          <div class="hero-stat"><div class="value" id="stat-addons">—</div><div class="label">Add-on services</div></div>
-        </div>
-        <div class="hero-rooms" id="hero-rates">
-          <div class="hero-room-row"><span>Loading current rates…</span><span></span></div>
-        </div>
-      </aside>
-    </section>
-
-    <section id="rooms">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Rooms &amp; rates</div>
-          <h2 class="brand-serif">Choose the room that fits your stay</h2>
-          <p>Every rate is per night in Pakistani Rupees. Weekend and peak dates are priced automatically, with taxes shown clearly before you pay.</p>
-        </div>
-        <a class="btn btn-outline" href="/guest.html">Book on the guest portal</a>
-      </div>
-      <div class="rate-grid" id="rate-grid">
-        <div class="rate-card"><p class="muted">Loading room rates…</p></div>
-      </div>
-    </section>
-
-    <section class="feature-band" id="experiences">
-      <div class="section-head" style="margin-bottom:0;">
-        <div>
-          <div class="section-kicker">Why guests and staff like it</div>
-          <h2 class="brand-serif">One system from booking to checkout</h2>
-        </div>
-      </div>
-      <div class="feature-grid">
-        <div class="feature-item">
-          <div class="feature-icon">1</div>
-          <h3>Book and pay in PKR</h3>
-          <p>Cash at check-in, card, or online wallet — pick what suits you and get an instant confirmation reference.</p>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">2</div>
-          <h3>Updates at every step</h3>
-          <p>Email, SMS and in-app notifications follow your booking from confirmation to check-out.</p>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">3</div>
-          <h3>Rooms ready when you are</h3>
-          <p>Housekeeping marks rooms ready and cleaned in real time, so the front desk always knows what is available.</p>
-        </div>
-        <div class="feature-item">
-          <div class="feature-icon">4</div>
-          <h3>Your requests, tracked</h3>
-          <p>Special requests go straight to reception and can be followed through open, in progress and completed.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="portals">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Portals</div>
-          <h2 class="brand-serif">One login page for every role</h2>
-          <p>Each portal has its own sign-in page, theme and permissions. Guests can create an account in seconds; staff use their work credentials.</p>
-        </div>
-        <a class="btn" href="/login.html">See all sign-in options</a>
-      </div>
-      <div class="portal-grid">
-        <div class="portal-login-card guest">
-          <div class="portal-icon">G</div>
-          <h3>Guest portal</h3>
-          <p>Create your account, check availability, book a stay, pay and manage your booking.</p>
-          <div class="portal-actions">
-            <a class="btn btn-primary btn-sm" href="/guest-login.html">Guest sign in</a>
-            <a class="text-link" href="/register.html">Create account →</a>
+  <main>
+    <section class="lp-hero">
+      <div class="lp-container lp-hero-grid">
+        <div class="lp-hero-copy">
+          <span class="lp-eyebrow"><span class="lp-dot"></span> Smart Hospitality Platform</span>
+          <h1>Hospitality,<br><span class="lp-gradient-text">made effortless.</span></h1>
+          <p class="lp-hero-sub">
+            From the first hello to a late checkout, one connected platform handles bookings,
+            PKR payments, housekeeping and guest updates — so your team can focus on the stay.
+          </p>
+          <div class="lp-chips">
+            <span class="lp-chip"><i></i>Instant allocation</span>
+            <span class="lp-chip"><i></i>24/7 alerts</span>
+            <span class="lp-chip"><i></i>3 payment modes</span>
+          </div>
+          <div class="lp-hero-actions">
+            <a class="btn btn-primary btn-lg" href="/register.html">Get Started Free <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline btn-lg" href="/login.html">Login to Dashboard</a>
+          </div>
+          <div class="lp-trust">
+            <div class="lp-avatars" aria-hidden="true">
+              <span>G</span><span>F</span><span>H</span><span>A</span>
+            </div>
+            <p><strong>Made for guests and every staff role.</strong><br>Live availability · PKR pricing · Email, SMS &amp; in-app updates</p>
           </div>
         </div>
-        <div class="portal-login-card receptionist">
-          <div class="portal-icon">F</div>
-          <h3>Front desk</h3>
-          <p>Create and modify bookings, take payments, check guests in and out, and clear requests.</p>
-          <div class="portal-actions">
-            <a class="btn btn-primary btn-sm" href="/receptionist-login.html">Front desk sign in</a>
+
+        <div class="lp-hero-visual">
+          <div class="lp-hero-tag">SH+ Made for the moments that matter.</div>
+          <div class="lp-preview-card">
+            <div class="lp-preview-top">
+              <div class="lp-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="lp-preview-title">LIVE BOOKING PREVIEW</span>
+              <span class="lp-live-pill"><span class="lp-live-dot"></span> Live</span>
+            </div>
+            <div class="lp-preview-body">
+              <div class="lp-preview-label">NEW RESERVATION</div>
+              <div class="lp-preview-headline">
+                <h3>Your next great stay</h3>
+                <div class="lp-preview-price" id="preview-rate">Rs 12,000.00 <small>/night</small></div>
+              </div>
+              <div class="lp-guest-mini">
+                <span class="lp-mini-avatar">AK</span>
+                <div class="lp-mini-info">
+                  <strong>Ayesha Khan</strong>
+                  <span>2 nights · 2 guests · Double room</span>
+                </div>
+                <span class="lp-mini-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="lp-room-mini">
+                <div class="lp-room-art">
+                  <span class="lp-room-art-glow"></span>
+                  <span class="lp-room-art-type">DOUBLE ROOM</span>
+                  <span class="lp-room-art-number" id="preview-room-number">Room 201</span>
+                </div>
+                <div class="lp-room-info">
+                  <strong>Double room</strong>
+                  <span>King bed · City view · Wi-Fi</span>
+                  <div class="lp-room-rate" id="preview-room-rate">Rs 12,000.00 /night</div>
+                </div>
+              </div>
+              <div class="lp-journey">
+                <div class="lp-journey-step"><span>✓</span>Room Selected</div>
+                <div class="lp-journey-step"><span>✓</span>Add-Ons</div>
+                <div class="lp-journey-step"><span>✓</span>Room Assigned</div>
+                <div class="lp-journey-step"><span>✓</span>Checked In</div>
+              </div>
+              <div class="lp-preview-bottom">
+                <div>
+                  <strong>Booking Confirmed</strong>
+                  <span>Reference #SH-2048 · Secured in PKR</span>
+                </div>
+                <span class="lp-confirmed-pill"><i></i>Confirmed</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="portal-login-card housekeeping">
-          <div class="portal-icon">H</div>
-          <h3>Housekeeping</h3>
-          <p>Touch-friendly cleaning queue: mark rooms cleaned and keep the front desk updated.</p>
-          <div class="portal-actions">
-            <a class="btn btn-primary btn-sm" href="/housekeeping-login.html">Housekeeping sign in</a>
-          </div>
-        </div>
-        <div class="portal-login-card admin">
-          <div class="portal-icon">A</div>
-          <h3>Admin</h3>
-          <p>Analytics, room inventory, staff accounts, pricing rules and cleaning assignments.</p>
-          <div class="portal-actions">
-            <a class="btn btn-primary btn-sm" href="/admin-login.html">Admin sign in</a>
+          <div class="lp-float-note">
+            <span class="lp-float-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong id="preview-availability">Rooms available now</strong>
+              <span id="preview-ready-note">Everything in sync · Updated just now</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="pattern-strip">
-      <div>
-        <h2>Built with five GoF design patterns</h2>
-        <p>Strategy, Observer, Builder, Facade and State power payments, notifications, booking assembly, service orchestration and room/booking lifecycles.</p>
+    <section class="lp-section lp-features" id="features">
+      <div class="lp-container">
+        <div class="lp-section-head centered">
+          <span class="lp-eyebrow">Built for better stays</span>
+          <h2>Everything you need. <span class="lp-muted-heading">Nothing you don't.</span></h2>
+          <p>Five classic design patterns and one role-based portal layer power every booking, payment, notification and room status change.</p>
+        </div>
+        <div class="lp-feature-grid">
+          <article class="lp-feature-card">
+            <span class="lp-pattern-label violet">BUILDER</span>
+            <div class="lp-feature-icon violet">✎</div>
+            <h3>Bookings, assembled your way</h3>
+            <p>Chain guest details, dates, room type and add-ons into one validated booking with live PKR pricing.</p>
+          </article>
+          <article class="lp-feature-card">
+            <span class="lp-pattern-label blue">STRATEGY</span>
+            <div class="lp-feature-icon blue">◇</div>
+            <h3>Pay the way you prefer</h3>
+            <p>Cash at check-in, card or online wallet share one payment interface, with refunds routed back the same way.</p>
+          </article>
+          <article class="lp-feature-card">
+            <span class="lp-pattern-label green">OBSERVER</span>
+            <div class="lp-feature-icon green">◎</div>
+            <h3>Everyone stays in the loop</h3>
+            <p>Email, SMS and in-app notifications fire automatically at confirmation, room-ready, check-in and checkout.</p>
+          </article>
+          <article class="lp-feature-card">
+            <span class="lp-pattern-label amber">FACADE</span>
+            <div class="lp-feature-icon amber">▤</div>
+            <h3>One call, everything in sync</h3>
+            <p>Availability, payment, state changes and notifications run through one facade in a single transaction.</p>
+          </article>
+          <article class="lp-feature-card">
+            <span class="lp-pattern-label pink">STATE</span>
+            <div class="lp-feature-icon pink">⟳</div>
+            <h3>Lifecycles that protect themselves</h3>
+            <p>Pending, confirmed, checked-in and checked-out — illegal moves are blocked before they reach the database.</p>
+          </article>
+          <article class="lp-feature-card">
+            <span class="lp-pattern-label cyan">ROLE-BASED</span>
+            <div class="lp-feature-icon cyan">◈</div>
+            <h3>A portal for every role</h3>
+            <p>Guests, front desk, housekeeping and administrators each get their own sign-in page and focused workspace.</p>
+          </article>
+        </div>
       </div>
-      <a class="btn" href="/index.html">Explore the portal directory</a>
+    </section>
+
+    <section class="lp-section lp-catalog" id="rooms">
+      <div class="lp-container">
+        <div class="lp-section-head split">
+          <div>
+            <span class="lp-eyebrow">Live room catalog</span>
+            <h2>Find your kind of stay.</h2>
+            <p>Live room rates and inventory, straight from the front desk — every rate is per night in Pakistani Rupees.</p>
+          </div>
+          <a class="btn btn-outline" href="/guest-login.html">Book on guest portal <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="lp-room-grid" id="room-grid">
+          <article class="lp-room-card"><p class="lp-empty">Loading room rates…</p></article>
+        </div>
+        <div class="lp-catalog-foot" id="catalog-foot"></div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-how" id="how">
+      <div class="lp-container">
+        <div class="lp-section-head centered">
+          <span class="lp-eyebrow">A better way to host</span>
+          <h2>From hello to welcome home.</h2>
+          <p>Three simple steps for guests, with one shared timeline keeping the front desk, housekeeping and admin in step.</p>
+        </div>
+        <div class="lp-steps-grid">
+          <article class="lp-step-card">
+            <span class="lp-step-number" aria-hidden="true">01</span>
+            <div class="lp-step-icon">⌂</div>
+            <h3>Choose your stay</h3>
+            <p>Browse single rooms, doubles and suites with live PKR rates, then pick the dates that suit you.</p>
+            <div class="lp-step-tags"><span>Live availability</span><span>PKR rates</span></div>
+          </article>
+          <article class="lp-step-card">
+            <span class="lp-step-number" aria-hidden="true">02</span>
+            <div class="lp-step-icon">◇</div>
+            <h3>We handle the details</h3>
+            <p>Add breakfast or an airport pickup, choose cash, card or online, and get an instant confirmation reference.</p>
+            <div class="lp-step-tags"><span>3 payment modes</span><span>Add-ons</span></div>
+          </article>
+          <article class="lp-step-card">
+            <span class="lp-step-number" aria-hidden="true">03</span>
+            <div class="lp-step-icon">✦</div>
+            <h3>Feel right at home</h3>
+            <p>Check in when your room is ready, track requests and check out with a full notification trail.</p>
+            <div class="lp-step-tags"><span>Room-ready alerts</span><span>Guest requests</span></div>
+          </article>
+        </div>
+
+        <div class="lp-cta-band">
+          <div>
+            <span class="lp-eyebrow light">Ready when you are</span>
+            <h2>Good stays start with a warm welcome.</h2>
+            <p>Create a guest account in seconds, or open the portal directory to see each role's workspace.</p>
+          </div>
+          <div class="lp-cta-actions">
+            <a class="btn btn-light btn-lg" href="/register.html">Create guest account <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost-light btn-lg" href="/index.html">Explore portal directory</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="landing-footer">
-    <span>Smart Hospitality Management System · FastAPI + SQLite · Prices in PKR</span>
-    <span><a href="/docs">API docs</a> · <a href="/login.html">Sign in</a> · <a href="/register.html">Create guest account</a></span>
+  <footer class="lp-footer">
+    <div class="lp-container">
+      <div class="lp-footer-grid">
+        <div class="lp-footer-brand">
+          <a class="lp-brand" href="/">
+            <span class="lp-brand-mark">H</span>
+            <span class="lp-brand-name">Smart<span>Hospitality</span></span>
+          </a>
+          <p>Making every stay feel a little more like home.</p>
+          <span class="lp-footer-badge">FastAPI · SQLite · Prices in PKR</span>
+        </div>
+        <div class="lp-footer-col">
+          <h4>Explore</h4>
+          <a href="#features">Features</a>
+          <a href="#rooms">Rooms &amp; rates</a>
+          <a href="#how">How it works</a>
+        </div>
+        <div class="lp-footer-col">
+          <h4>Portals</h4>
+          <a href="/guest-login.html">Guest portal</a>
+          <a href="/receptionist-login.html">Front desk</a>
+          <a href="/housekeeping-login.html">Housekeeping</a>
+          <a href="/admin-login.html">Admin console</a>
+        </div>
+        <div class="lp-footer-col">
+          <h4>Get started</h4>
+          <a href="/register.html">Create guest account</a>
+          <a href="/login.html">All sign-in options</a>
+          <a href="/docs">API docs</a>
+        </div>
+      </div>
+      <div class="lp-footer-bottom">
+        <span>© 2026 Smart Hospitality. Made for better stays.</span>
+        <div class="lp-footer-actions">
+          <a class="lp-footer-link" href="/login.html">Login</a>
+          <a class="btn btn-primary btn-sm" href="/register.html">Get Started Free <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <div id="toasts"></div>
   <script src="/js/api.js"></script>
   <script>
+    const ROOM_LABEL = { single: "Single room", double: "Double room", suite: "Suite" };
     const ROOM_COPY = {
       single: "A calm, compact room for solo travellers with everything you need for a restful night.",
       double: "Extra space for two, with a comfortable double bed and room to unwind after a day out.",
       suite: "Our most spacious stay, ideal for longer visits, celebrations or guests who love a little extra room.",
     };
-    const ROOM_LABEL = { single: "Single room", double: "Double room", suite: "Suite" };
 
     async function loadLanding() {
       try {
         const [rooms, catalog] = await Promise.all([api("/rooms"), api("/catalog")]);
-        qs("stat-rooms").textContent = rooms.length;
-        qs("stat-available").textContent = rooms.filter((r) => r.status === "AVAILABLE").length;
-        qs("stat-types").textContent = Object.keys(catalog.room_rates).length;
-        qs("stat-addons").textContent = Object.keys(catalog.add_ons).length;
-
+        const availableRooms = rooms.filter((r) => r.status === "AVAILABLE");
         const entries = Object.entries(catalog.room_rates);
-        qs("hero-rates").innerHTML = entries.map(([type, rate]) => `
-          <div class="hero-room-row">
-            <span>${escapeHtml(ROOM_LABEL[type] || type)}</span>
-            <span>${money(rate)} / night</span>
-          </div>`).join("");
+        const previewType = catalog.room_rates.double !== undefined ? "double" : entries[0][0];
+        const previewRate = catalog.room_rates[previewType];
+        const previewRoom = rooms.find((r) => r.room_type === previewType) || rooms[0];
 
-        qs("rate-grid").innerHTML = entries.map(([type, rate], index) => `
-          <article class="rate-card ${type === "suite" ? "featured" : ""}">
-            ${type === "suite" ? '<span class="rate-tag">Most spacious</span>' : ""}
-            <h3>${escapeHtml(ROOM_LABEL[type] || type)}</h3>
-            <div class="rate-price">${money(rate)} <small>/ night</small></div>
-            <p>${escapeHtml(ROOM_COPY[type] || "Comfortable room with essential amenities.")}</p>
-            <a class="btn ${index === 0 ? "btn-primary" : ""}" href="/register.html">Book this room</a>
-          </article>`).join("");
+        qs("preview-rate").innerHTML = `${money(previewRate)} <small>/night</small>`;
+        qs("preview-room-rate").textContent = `${money(previewRate)} /night`;
+        qs("preview-room-number").textContent = previewRoom ? `Room ${previewRoom.number}` : "Room 201";
+        qs("preview-availability").textContent = `${availableRooms.length} room${availableRooms.length === 1 ? "" : "s"} available now`;
+        qs("preview-ready-note").textContent = previewRoom
+          ? `Room ${previewRoom.number} ready for your guest · Updated just now`
+          : "Everything in sync · Updated just now";
+
+        qs("room-grid").innerHTML = entries.map(([type, rate]) => {
+          const ofType = rooms.filter((r) => r.room_type === type);
+          const available = ofType.filter((r) => r.status === "AVAILABLE").length;
+          const sample = ofType[0];
+          const amenities = (sample?.amenities || []).slice(0, 3);
+          return `
+            <article class="lp-room-card">
+              <div class="lp-room-card-art ${escapeHtml(type)}">
+                <span class="lp-room-card-type">${escapeHtml(ROOM_LABEL[type] || type)}</span>
+                <span class="lp-room-card-avail">${available} of ${ofType.length} available</span>
+              </div>
+              <div class="lp-room-card-body">
+                <div class="lp-room-card-head">
+                  <h3>${escapeHtml(ROOM_LABEL[type] || type)}</h3>
+                  <span class="lp-room-card-tag">${escapeHtml(type)}</span>
+                </div>
+                <div class="lp-room-price">${money(rate)} <small>/ night</small></div>
+                <p>${escapeHtml(ROOM_COPY[type] || "Comfortable room with essential amenities.")}</p>
+                <div class="lp-room-amenities">
+                  ${amenities.map((a) => `<span>${escapeHtml(a)}</span>`).join("")}
+                </div>
+                <a class="btn btn-outline btn-block" href="/register.html">Book this room <span aria-hidden="true">→</span></a>
+              </div>
+            </article>`;
+        }).join("");
+
+        const addOns = Object.entries(catalog.add_ons).map(([name, info]) =>
+          `<span class="lp-addon"><strong>${escapeHtml(name.replaceAll("_", " "))}</strong> ${money(info.price)} ${info.pricing === "per_night" ? "/night" : "once"}</span>`
+        ).join("");
+        qs("catalog-foot").innerHTML = `
+          <span class="lp-catalog-foot-label">Enhance your stay</span>
+          <div class="lp-addon-list">${addOns}</div>`;
       } catch (err) {
+        qs("room-grid").innerHTML = `<article class="lp-room-card"><p class="lp-empty">${escapeHtml(err.message)}</p></article>`;
         toast(err.message, "error");
       }
     }

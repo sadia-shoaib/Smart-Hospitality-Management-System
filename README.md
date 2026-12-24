@@ -80,10 +80,11 @@ PENDING --pay--> CONFIRMED --room-ready--> (room_ready=true) --check-in--> CHECK
 Errors share one shape: `{"error": {"type", "message"}}` with 401 (bad credentials), 402 (payment declined),
 403 (wrong role/inactive staff), 404, 409 (illegal state / no availability / duplicate account), 422 (validation).
 
-Demo staff credentials (seeded on first start):
+Demo accounts (guest accounts and staff credentials, seeded on first start):
 
 | Portal | Email | Password |
 |---|---|---|
+| Guest | `guest@example.com` | `guest123` |
 | Front desk | `reception@example.com` | `frontdesk123` |
 | Housekeeping | `housekeeping@example.com` | `housekeeping123` |
 | Admin | `admin@example.com` | `admin123` |
@@ -92,10 +93,10 @@ Demo magic values: card numbers ending `0002` are declined; online token `fail` 
 
 ## Frontend pages
 
-* `/` — public landing page with live availability, PKR room rates, and portal entry points
-* `/register.html` — guest account signup (stored in SQLite with PBKDF2-hashed passwords)
-* `/guest-login.html`, `/receptionist-login.html`, `/housekeeping-login.html`, `/admin-login.html` — separate themed sign-in pages per role
-* `/login.html` — sign-in hub linking to all four role logins
+* `/` — public landing page with a live booking preview, PKR room rates and add-ons, pattern feature cards, steps, and footer
+* `/register.html` — guest account signup (split-screen auth layout; stored in SQLite with PBKDF2-hashed passwords)
+* `/guest-login.html`, `/receptionist-login.html`, `/housekeeping-login.html`, `/admin-login.html` — dedicated split-screen sign-in pages per role, each with a one-click demo button
+* `/login.html` — sign-in hub with role cards and instant demo buttons for all four portals
 * `/guest.html` — guest booking, payment, cancellation, and notifications
 * `/dashboard.html` — front desk booking, payment, lifecycle, and guest-request queue
 * `/housekeeping.html` — rooms needing cleaning and mark-cleaned actions

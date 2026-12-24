@@ -103,6 +103,13 @@ SEED_STAFF = [
 ]
 
 
+# Demo guest account shown on the guest login page (same precomputed-hash approach as staff).
+SEED_GUEST_ACCOUNTS = [
+    ("Demo Guest", "guest@example.com", "+923001234567",
+     "pbkdf2_sha256$120000$7f84488d6e095a5610714327330d91eb$33d3b2bd561ed5a2c2065b2f072126343426c9087547bcff557ccd0b68678530"),
+]
+
+
 def connect() -> sqlite3.Connection:
     """Open a new connection (one per request; see controllers/deps.py)."""
     default_path = "/tmp/hotel.db" if os.environ.get("VERCEL") else "hotel.db"
@@ -169,6 +176,15 @@ def init_db() -> None:
                     conn.execute(
                         "UPDATE staff SET password_hash=? WHERE id=?",
                         (password_hash, existing["id"]),
+                    )
+            for name, email, phone, password_hash in SEED_GUEST_ACCOUNTS:
+                if conn.execute(
+                    "SELECT 1 FROM guest_accounts WHERE email=?", (email,)
+                ).fetchone() is None:
+                    conn.execute(
+                        "INSERT INTO guest_accounts (name, email, phone, password_hash, created_at) "
+                        "VALUES (?, ?, ?, ?, '2026-01-01T00:00:00+00:00')",
+                        (name, email, phone, password_hash),
                     )
             if conn.execute("SELECT COUNT(*) FROM pricing_rules").fetchone()[0] == 0:
                 conn.executemany(

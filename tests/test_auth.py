@@ -38,6 +38,16 @@ def test_guest_can_register_and_login(client):
     ).status_code == 401
 
 
+def test_demo_guest_account_can_login(client):
+    r = client.post(
+        f"{API}/auth/guest/login",
+        json={"email": "guest@example.com", "password": "guest123"},
+    )
+    assert r.status_code == 200, r.text
+    assert r.json()["account"]["name"] == "Demo Guest"
+    assert r.json()["account"]["role"] == "guest"
+
+
 def test_each_staff_role_has_its_own_login_credentials(client):
     credentials = {
         "receptionist": ("reception@example.com", "frontdesk123"),
